@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F8F8F6">
+  <meta name="description" content="ValorArt ajuda artistas a calcular preços justos para pinturas, desenhos e artes físicas.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="ValorArt">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23F8F8F6'/%3E%3Crect x='14' y='14' width='36' height='36' rx='10' fill='%236F8F82'/%3E%3Cpath d='M23 21h7l5 17 5-17h7L38 43h-6L23 21Z' fill='white'/%3E%3C/svg%3E">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <title>ValorArt</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <button class="icon-button ghost hidden" id="backButton" type="button" aria-label="Voltar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 19 8 12l7-7"/></svg>
+      </button>
+      <div>
+        <h1>ValorArt</h1>
+        <p id="screenSubtitle">Preço justo para arte feita à mão.</p>
+      </div>
+    </header>
+
+    <main>
+      <section class="screen active" id="homeScreen" data-title="ValorArt" data-subtitle="Preço justo para arte feita à mão.">
+        <div class="hero-card">
+          <div>
+            <h2>Calcule preços justos com clareza.</h2>
+            <p>Materiais, tempo, lucro e complexidade em um fluxo simples.</p>
+          </div>
+        </div>
+
+        <nav class="home-grid" aria-label="Menu principal">
+          <button class="menu-card" type="button" data-go="budgetScreen">
+            <strong>Novo orçamento</strong>
+            <small>Calcular uma arte</small>
+          </button>
+          <button class="menu-card" type="button" data-go="materialsScreen">
+            <strong>Materiais</strong>
+            <small>Custos por unidade</small>
+          </button>
+          <button class="menu-card" type="button" data-go="historyScreen">
+            <strong>Histórico</strong>
+            <small>Orçamentos salvos</small>
+          </button>
+          <button class="menu-card" type="button" data-go="settingsScreen">
+            <strong>Configurações</strong>
+            <small>Padrões de cálculo</small>
+          </button>
+        </nav>
+      </section>
+
+      <section class="screen" id="materialsScreen" data-title="Materiais" data-subtitle="Cadastre itens e veja o custo proporcional.">
+        <form class="card form-card" id="materialForm">
+          <label>
+            Nome do material
+            <input id="materialName" type="text" placeholder="Tinta acrílica" required>
+          </label>
+          <div class="two-columns">
+            <label>
+              Preço pago
+              <input id="materialPrice" type="number" min="0" step="0.01" placeholder="40" required>
+            </label>
+            <label>
+              Quantidade total
+              <input id="materialQuantity" type="number" min="0" step="0.01" placeholder="250" required>
+            </label>
+          </div>
+          <label>
+            Unidade de medida
+            <select id="materialUnit">
+              <option value="ml">ml</option>
+              <option value="g">g</option>
+              <option value="unidade">unidade</option>
+              <option value="folha">folha</option>
+              <option value="metro">metro</option>
+              <option value="outro">outro</option>
+            </select>
+          </label>
+          <label class="hidden" id="customUnitWrap">
+            Qual unidade?
+            <input id="customUnit" type="text" placeholder="Ex.: cm, tubo, pote">
+          </label>
+          <div class="live-chip" id="unitCostPreview">Custo por unidade: R$ 0,00</div>
+          <button class="primary-button" type="submit">Salvar material</button>
+        </form>
+
+        <div class="list" id="materialsList"></div>
+      </section>
+
+      <section class="screen" id="budgetScreen" data-title="Novo orçamento" data-subtitle="Monte o preço completo da arte.">
+        <form class="card form-card" id="budgetForm">
+          <label>
+            Nome da arte
+            <input id="artName" type="text" placeholder="Retrato em aquarela" required>
+          </label>
+          <label>
+            Nome do cliente
+            <input id="clientName" type="text" placeholder="Nome do cliente">
+          </label>
+          <label>
+            Tipo da arte
+            <select id="artType">
+              <option value="folha">folha</option>
+              <option value="tela">tela</option>
+              <option value="camiseta">camiseta</option>
+              <option value="digital">digital</option>
+              <option value="outro">outro</option>
+            </select>
+          </label>
+          <label class="hidden" id="customArtTypeWrap">
+            Qual tipo?
+            <input id="customArtType" type="text" placeholder="Ex.: mural, madeira">
+          </label>
+
+          <div class="two-columns">
+            <label>
+              Horas trabalhadas
+              <input id="hoursWorked" type="number" min="0" step="0.25" placeholder="6" required>
+            </label>
+            <label>
+              Valor da hora
+              <input id="hourRate" type="number" min="0" step="0.01" required>
+            </label>
+          </div>
+
+          <div class="two-columns">
+            <label>
+              Margem de lucro (%)
+              <input id="profitMargin" type="number" min="0" step="1" required>
+            </label>
+            <label>
+              Complexidade
+              <select id="complexity">
+                <option value="simples" data-rate="0">Simples</option>
+                <option value="media" data-rate="15">Média</option>
+                <option value="detalhada" data-rate="30">Detalhada</option>
+                <option value="muito-detalhada" data-rate="50">Muito detalhada</option>
+                <option value="urgente" data-rate="20">Urgente</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="section-title-row">
+            <h3>Materiais usados</h3>
+            <span id="materialsUsedCount">0 itens</span>
+          </div>
+          <div class="inline-add">
+            <label>
+              Material
+              <select id="usedMaterialSelect"></select>
+            </label>
+            <label>
+              Quanto usou
+              <input id="usedMaterialAmount" type="number" min="0" step="0.01" placeholder="25">
+            </label>
+            <button class="secondary-button" id="addUsedMaterial" type="button">Adicionar</button>
+          </div>
+          <div class="list compact" id="usedMaterialsList"></div>
+        </form>
+
+        <section class="result-card" aria-live="polite">
+          <div class="result-head">
+            <span>Resultado</span>
+            <strong id="recommendedPriceTop">R$ 0,00</strong>
+          </div>
+          <dl class="price-breakdown">
+            <div><dt>Custo total dos materiais</dt><dd id="materialsTotal">R$ 0,00</dd></div>
+            <div><dt>Valor da mão de obra</dt><dd id="laborTotal">R$ 0,00</dd></div>
+            <div><dt>Subtotal</dt><dd id="subtotal">R$ 0,00</dd></div>
+            <div><dt>Margem de lucro</dt><dd id="profitValue">R$ 0,00</dd></div>
+            <div><dt>Acréscimo por complexidade</dt><dd id="complexityValue">R$ 0,00</dd></div>
+            <div class="strong"><dt>Preço mínimo</dt><dd id="minimumPrice">R$ 0,00</dd></div>
+            <div class="strong"><dt>Preço recomendado</dt><dd id="recommendedPrice">R$ 0,00</dd></div>
+            <div class="strong"><dt>Preço premium</dt><dd id="premiumPrice">R$ 0,00</dd></div>
+          </dl>
+          <label>
+            Mensagem para cliente
+            <textarea id="clientMessage" rows="4" readonly></textarea>
+          </label>
+          <div class="button-row">
+            <button class="secondary-button" id="copyMessage" type="button">Copiar mensagem</button>
+            <button class="primary-button" id="saveBudget" type="button">Salvar orçamento</button>
+          </div>
+        </section>
+      </section>
+
+      <section class="screen" id="historyScreen" data-title="Histórico" data-subtitle="Consulte e exclua orçamentos antigos.">
+        <div class="list" id="historyList"></div>
+      </section>
+
+      <section class="screen" id="settingsScreen" data-title="Configurações" data-subtitle="Defina valores padrão para novos cálculos.">
+        <form class="card form-card" id="settingsForm">
+          <label>
+            Valor padrão da hora
+            <input id="defaultHourRate" type="number" min="0" step="0.01" required>
+          </label>
+          <label>
+            Margem padrão de lucro (%)
+            <input id="defaultProfitMargin" type="number" min="0" step="1" required>
+          </label>
+          <label>
+            Moeda
+            <select id="currency">
+              <option value="R$">R$</option>
+            </select>
+          </label>
+          <button class="primary-button" type="submit">Salvar configurações</button>
+        </form>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
