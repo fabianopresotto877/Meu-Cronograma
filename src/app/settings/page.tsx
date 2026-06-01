@@ -11,6 +11,7 @@ import { AccountSettings } from "@/components/settings/AccountSettings";
 import { BackupSettings } from "@/components/settings/BackupSettings";
 import { NotificationSettings } from "@/components/settings/NotificationSettings";
 import { PlanningSettings } from "@/components/settings/PlanningSettings";
+import { ClockViewSettings } from "@/components/settings/ClockViewSettings";
 import { createBackup, downloadBackup } from "@/lib/backup";
 
 export default function SettingsPage() {
@@ -32,6 +33,7 @@ export default function SettingsPage() {
         <AccountSettings />
         <NotificationSettings />
         <PlanningSettings />
+        <ClockViewSettings />
 
         <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-5">
           <h2 className="text-base font-extrabold text-slate-800 dark:text-slate-100">Aparência</h2>

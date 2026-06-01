@@ -17,6 +17,10 @@ const DEFAULT_CATEGORY_NAMES = [
   "Pessoal",
   "Compromissos",
   "Descanso",
+  "Trabalho",
+  "Cuidados pessoais",
+  "Serviços de casa",
+  "Tempo livre",
 ];
 
 export function createDefaultCategories(): Category[] {
@@ -25,7 +29,8 @@ export function createDefaultCategories(): Category[] {
   return DEFAULT_CATEGORY_NAMES.map((name, index) => ({
     id: `00000000-0000-4000-8000-${String(index + 1).padStart(12, "0")}`,
     name,
-    color: CATEGORY_COLORS[index],
+    color: CATEGORY_COLORS[index % CATEGORY_COLORS.length],
+    order: index,
     createdAt,
     updatedAt: createdAt,
   }));

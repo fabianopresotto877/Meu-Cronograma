@@ -8,6 +8,16 @@ import { Modal } from "@/components/ui/Modal";
 import { useSchedule } from "@/hooks/useSchedule";
 import type { Category } from "@/types";
 
+const CATEGORY_ICONS = [
+  { value: "", label: "Sem ícone" },
+  { value: "briefcase", label: "Trabalho" },
+  { value: "book", label: "Estudo" },
+  { value: "home", label: "Casa" },
+  { value: "heart", label: "Pessoal" },
+  { value: "moon", label: "Descanso" },
+  { value: "calendar", label: "Compromissos" },
+];
+
 export function CategoryManager() {
   const { categories, saveCategory, deleteCategory } = useSchedule();
   const [editing, setEditing] = useState<Category | "new">();
@@ -79,6 +89,8 @@ function CategoryForm({ category, onClose, onSave }: {
 }) {
   const [name, setName] = useState(category?.name ?? "");
   const [color, setColor] = useState(category?.color ?? CATEGORY_COLORS[0]);
+  const [icon, setIcon] = useState(category?.icon ?? "");
+  const [order, setOrder] = useState(category?.order ?? 0);
   const [error, setError] = useState<string>();
 
   return (
@@ -93,11 +105,25 @@ function CategoryForm({ category, onClose, onSave }: {
           id: category?.id ?? crypto.randomUUID(),
           name: name.trim(),
           color,
+          icon: icon || undefined,
+          order,
           createdAt: category?.createdAt ?? new Date().toISOString(),
           updatedAt: new Date().toISOString(),
         });
       }}>
         <label className="form-label">Nome<input className="form-input" value={name} onChange={(event) => setName(event.target.value)} autoFocus /></label>
+        <div className="grid grid-cols-2 gap-3">
+          <label className="form-label">
+            Ícone opcional
+            <select className="form-input" value={icon} onChange={(event) => setIcon(event.target.value)}>
+              {CATEGORY_ICONS.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
+            </select>
+          </label>
+          <label className="form-label">
+            Ordem
+            <input className="form-input" min={0} type="number" value={order} onChange={(event) => setOrder(Number(event.target.value))} />
+          </label>
+        </div>
         <fieldset>
           <legend className="mb-2 text-sm font-bold text-slate-700 dark:text-slate-200">Cor</legend>
           <div className="flex flex-wrap gap-3">

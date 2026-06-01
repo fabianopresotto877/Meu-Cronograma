@@ -2,6 +2,11 @@ import type { AppSettings } from "@/types";
 
 export const DEFAULT_SETTINGS: AppSettings = {
   theme: "system",
+  scheduleDefaultView: "clock",
+  showCurrentTimeIndicator: true,
+  showCategorySummary: true,
+  showUnplannedTime: true,
+  timeFormat: "24h",
   defaultReminderMinutes: 15,
   dayStartTime: "08:00",
   dayEndTime: "22:00",

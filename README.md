@@ -5,6 +5,7 @@ Agenda pessoal mobile-first construída com Next.js. A versão 2 mantém o modo 
 ## Funcionalidades
 
 - Agenda de hoje com atividades por horário e sem horário.
+- Modo Relógio circular de 24 horas com arcos coloridos, sobreposições em anéis e indicador do horário atual.
 - Criação, edição, conclusão, arquivamento e categorias.
 - Calendário mensal e semanal.
 - Recorrências diárias, semanais ou por dias personalizados.
@@ -82,6 +83,7 @@ As migrations criam tabelas, constraints, trigger de perfil, RLS e publicação 
 ```text
 supabase/migrations/202605310001_initial_v2.sql
 supabase/migrations/202605310002_schedule_reminders.sql
+supabase/migrations/202606010003_clock_view.sql
 ```
 
 ## Segurança e RLS
@@ -195,6 +197,18 @@ Acesse **Planejar semana** pela tela Hoje quando existirem atrasos ou pelo Calen
 
 Preferências de jornada, duração padrão, intervalo e dias ativos ficam em **Ajustes**.
 
+## Modo Relógio
+
+Na tela **Hoje** e no resumo de um dia do **Calendário**, alterne entre **Relógio** e **Lista**. A escolha fica salva no dispositivo e sincroniza com a conta quando o Supabase estiver configurado.
+
+- Cada arco representa uma atividade com horário.
+- A cor segue a categoria; tarefas sem categoria usam cinza.
+- Sobreposições aparecem em anéis concêntricos.
+- Atividades que atravessam a meia-noite são divididas visualmente em dois trechos.
+- Horários iguais reservam 24 horas.
+- Toque em um espaço vazio do mostrador para abrir uma nova atividade com horário aproximado.
+- Ajustes do relógio ficam em **Ajustes > Modo relógio**.
+
 ## PWA
 
 ### Android
@@ -212,6 +226,7 @@ Web Push no iPhone depende da PWA instalada e de uma versão compatível do iOS.
 ```bash
 npm run lint
 npm run typecheck
+npm run test
 npm run build
 npm run start
 ```

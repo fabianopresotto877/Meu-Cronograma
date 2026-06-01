@@ -66,7 +66,7 @@ export function ScheduleProvider({ children }: { children: React.ReactNode }) {
       settingsRepository.get(),
     ]);
     setTasks(storedTasks.filter((task) => !task.deletedAt).map(normalizeTask).sort(compareTasksByTime));
-    setCategories(storedCategories.filter((category) => !category.deletedAt).map(normalizeCategory));
+    setCategories(storedCategories.filter((category) => !category.deletedAt).map(normalizeCategory).sort(compareCategoriesByOrder));
     const normalizedSettings = { ...DEFAULT_SETTINGS, ...storedSettings };
     setSettings(normalizedSettings);
     applyTheme(normalizedSettings.theme);
@@ -238,7 +238,7 @@ export function ScheduleProvider({ children }: { children: React.ReactNode }) {
       await categoryRepository.save(category);
       setCategories((current) => {
         const exists = current.some((item) => item.id === category.id);
-        return exists ? current.map((item) => (item.id === category.id ? category : item)) : [...current, category];
+        return (exists ? current.map((item) => (item.id === category.id ? category : item)) : [...current, category]).sort(compareCategoriesByOrder);
       });
       await queueChange("category", category.id, "update", category);
       setStorageError(undefined);
@@ -362,7 +362,11 @@ function normalizeTask(task: ScheduleTask): ScheduleTask {
 }
 
 function normalizeCategory(category: Category): Category {
-  return { ...category, updatedAt: category.updatedAt ?? category.createdAt };
+  return { ...category, order: category.order ?? 0, updatedAt: category.updatedAt ?? category.createdAt };
+}
+
+function compareCategoriesByOrder(left: Category, right: Category): number {
+  return (left.order ?? 0) - (right.order ?? 0) || left.name.localeCompare(right.name);
 }
 
 export function useSchedule(): ScheduleContextValue {

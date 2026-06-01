@@ -13,7 +13,7 @@ import { todayKey } from "@/lib/date";
 import type { ScheduleTask } from "@/types";
 
 interface TaskModalContextValue {
-  openCreateTask: (date?: string) => void;
+  openCreateTask: (date?: string, suggestedTime?: { startTime: string; endTime: string }) => void;
   openEditTask: (task: ScheduleTask) => void;
 }
 
@@ -22,10 +22,10 @@ const TaskModalContext = createContext<TaskModalContextValue | undefined>(undefi
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const { storageError } = useSchedule();
-  const [modal, setModal] = useState<{ date: string; task?: ScheduleTask }>();
+  const [modal, setModal] = useState<{ date: string; task?: ScheduleTask; suggestedTime?: { startTime: string; endTime: string } }>();
 
   const taskModal = useMemo(() => ({
-    openCreateTask: (date = todayKey()) => setModal({ date }),
+    openCreateTask: (date = todayKey(), suggestedTime?: { startTime: string; endTime: string }) => setModal({ date, suggestedTime }),
     openEditTask: (task: ScheduleTask) => setModal({ date: task.date, task }),
   }), []);
 
@@ -64,7 +64,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
         {modal && (
           <Modal title={modal.task ? "Editar atividade" : "Nova atividade"} onClose={() => setModal(undefined)} size="large">
-            <TaskForm initialDate={modal.date} task={modal.task} onClose={() => setModal(undefined)} />
+            <TaskForm initialDate={modal.date} initialStartTime={modal.suggestedTime?.startTime} initialEndTime={modal.suggestedTime?.endTime} task={modal.task} onClose={() => setModal(undefined)} />
           </Modal>
         )}
         <LocalDataMigrationDialog />

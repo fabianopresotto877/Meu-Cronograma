@@ -31,6 +31,8 @@ export interface Category {
   id: string;
   name: string;
   color: string;
+  icon?: string;
+  order?: number;
   createdAt: string;
   updatedAt: string;
   deletedAt?: string;
@@ -38,6 +40,11 @@ export interface Category {
 
 export interface AppSettings {
   theme: "light" | "dark" | "system";
+  scheduleDefaultView: "list" | "clock";
+  showCurrentTimeIndicator: boolean;
+  showCategorySummary: boolean;
+  showUnplannedTime: boolean;
+  timeFormat: "24h" | "12h";
   defaultReminderMinutes: number;
   dayStartTime: string;
   dayEndTime: string;

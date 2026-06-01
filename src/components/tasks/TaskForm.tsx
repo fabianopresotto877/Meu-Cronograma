@@ -18,17 +18,19 @@ const WEEKDAYS = [
 
 interface TaskFormProps {
   initialDate: string;
+  initialStartTime?: string;
+  initialEndTime?: string;
   task?: ScheduleTask;
   onClose: () => void;
 }
 
-export function TaskForm({ initialDate, task, onClose }: TaskFormProps) {
+export function TaskForm({ initialDate, initialStartTime, initialEndTime, task, onClose }: TaskFormProps) {
   const { categories, createTask, updateTask, tasks, settings } = useSchedule();
   const [title, setTitle] = useState(task?.title ?? "");
   const [date, setDate] = useState(task?.date ?? initialDate);
-  const [hasTime, setHasTime] = useState(task?.hasTime ?? false);
-  const [startTime, setStartTime] = useState(task?.startTime ?? "08:00");
-  const [endTime, setEndTime] = useState(task?.endTime ?? "09:00");
+  const [hasTime, setHasTime] = useState(task?.hasTime ?? Boolean(initialStartTime && initialEndTime));
+  const [startTime, setStartTime] = useState(task?.startTime ?? initialStartTime ?? "08:00");
+  const [endTime, setEndTime] = useState(task?.endTime ?? initialEndTime ?? "09:00");
   const [categoryId, setCategoryId] = useState(task?.categoryId ?? "");
   const [priority, setPriority] = useState<TaskPriority>(task?.priority ?? "normal");
   const [notes, setNotes] = useState(task?.notes ?? "");
@@ -59,8 +61,8 @@ export function TaskForm({ initialDate, task, onClose }: TaskFormProps) {
       return;
     }
 
-    if (hasTime && (!startTime || !endTime || endTime <= startTime)) {
-      setError("O horário final deve ser posterior ao horário inicial.");
+    if (hasTime && (!startTime || !endTime)) {
+      setError("Informe os horários de início e fim.");
       return;
     }
 
@@ -128,15 +130,18 @@ export function TaskForm({ initialDate, task, onClose }: TaskFormProps) {
       </label>
 
       {hasTime && (
-        <div className="grid grid-cols-2 gap-3">
-          <label className="form-label">
-            Início
-            <input className="form-input" type="time" value={startTime} onChange={(event) => setStartTime(event.target.value)} required />
-          </label>
-          <label className="form-label">
-            Fim
-            <input className="form-input" type="time" value={endTime} onChange={(event) => setEndTime(event.target.value)} required />
-          </label>
+        <div>
+          <div className="grid grid-cols-2 gap-3">
+            <label className="form-label">
+              Início
+              <input className="form-input" type="time" value={startTime} onChange={(event) => setStartTime(event.target.value)} required />
+            </label>
+            <label className="form-label">
+              Fim
+              <input className="form-input" type="time" value={endTime} onChange={(event) => setEndTime(event.target.value)} required />
+            </label>
+          </div>
+          {endTime <= startTime ? <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">O fim será considerado no dia seguinte. Horários iguais reservam 24 horas.</p> : null}
         </div>
       )}
 

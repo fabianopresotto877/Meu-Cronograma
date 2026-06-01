@@ -1,18 +1,20 @@
 "use client";
 
 import { useState } from "react";
-import { CalendarPlus, RotateCcw } from "lucide-react";
 import Link from "next/link";
+import { CalendarPlus, RotateCcw } from "lucide-react";
 import { useTaskModal } from "@/components/layout/AppShell";
 import { MonthCalendar } from "@/components/calendar/MonthCalendar";
 import { WeekCalendar } from "@/components/calendar/WeekCalendar";
+import { DailyClockView } from "@/components/schedule/DailyClockView";
+import { ScheduleViewToggle } from "@/components/schedule/ScheduleViewToggle";
 import { TaskList } from "@/components/tasks/TaskList";
 import { LoadingState } from "@/components/ui/LoadingState";
 import { useSchedule } from "@/hooks/useSchedule";
 import { capitalize, formatLongDate, formatWeekday, localKeyToDate, todayKey } from "@/lib/date";
 
 export default function CalendarPage() {
-  const { tasks, loading } = useSchedule();
+  const { tasks, categories, settings, saveSettings, loading } = useSchedule();
   const { openCreateTask, openEditTask } = useTaskModal();
   const [selectedDate, setSelectedDate] = useState(todayKey());
   const [visibleDate, setVisibleDate] = useState(new Date());
@@ -57,7 +59,20 @@ export default function CalendarPage() {
           </div>
           <button type="button" onClick={() => openCreateTask(selectedDate)} className="primary-button inline-flex items-center gap-2"><CalendarPlus size={17} /> Adicionar</button>
         </div>
-        <TaskList tasks={selectedTasks} onEdit={openEditTask} emptyTitle="Dia livre" emptyDescription="Não há atividades para esta data. Você pode adicionar uma diretamente pelo calendário." />
+        <div className="mb-4">
+          <ScheduleViewToggle value={settings.scheduleDefaultView} onChange={(scheduleDefaultView) => void saveSettings({ ...settings, scheduleDefaultView })} />
+        </div>
+        {settings.scheduleDefaultView === "clock" ? (
+          <DailyClockView
+            date={selectedDate}
+            tasks={selectedTasks}
+            categories={categories}
+            onEdit={openEditTask}
+            onCreateAt={(startTime, endTime) => openCreateTask(selectedDate, startTime && endTime ? { startTime, endTime } : undefined)}
+          />
+        ) : (
+          <TaskList tasks={selectedTasks} onEdit={openEditTask} emptyTitle="Dia livre" emptyDescription="Não há atividades para esta data. Você pode adicionar uma diretamente pelo calendário." />
+        )}
       </section>
     </div>
   );

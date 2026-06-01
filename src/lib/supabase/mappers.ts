@@ -28,6 +28,8 @@ export interface RemoteCategory {
   id: string;
   name: string;
   color: string;
+  icon: string | null;
+  display_order: number;
   created_at: string;
   updated_at: string;
   deleted_at: string | null;
@@ -90,6 +92,8 @@ export function categoryToRemote(category: Category, userId: string) {
     user_id: userId,
     name: category.name,
     color: category.color,
+    icon: category.icon ?? null,
+    display_order: category.order ?? 0,
     created_at: category.createdAt,
     updated_at: category.updatedAt,
     deleted_at: category.deletedAt ?? null,
@@ -101,6 +105,8 @@ export function categoryFromRemote(category: RemoteCategory): Category {
     id: category.id,
     name: category.name,
     color: category.color,
+    icon: category.icon ?? undefined,
+    order: category.display_order,
     createdAt: category.created_at,
     updatedAt: category.updated_at,
     deletedAt: category.deleted_at ?? undefined,
